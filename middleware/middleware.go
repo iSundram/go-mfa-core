@@ -78,9 +78,6 @@ func RequireMFA(checker MFAChecker, opts Options) func(http.Handler) http.Handle
 	if opts.ExtractSessionID == nil {
 		opts.ExtractSessionID = DefaultOptions().ExtractSessionID
 	}
-	if opts.RedirectURL == "" {
-		opts.RedirectURL = "/auth/mfa"
-	}
 
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
